@@ -9,6 +9,12 @@
  *  - Carousel, menu rendering, item modal, cart & WhatsApp ordering
  */
 const IMG = {
+  "f_assorted": "assets/images/f_assorted.jpg",
+  "f_jwings": "assets/images/f_jwings.jpg",
+  "f_yamwings": "assets/images/f_yamwings.jpg",
+  "f_gnoodles": "assets/images/f_gnoodles.jpg",
+  "f_cnoodles": "assets/images/f_cnoodles.jpg",
+  "d_agorys": "assets/images/d_agorys.jpg",
   "pineapple": "assets/images/pineapple.webp",
   "logo": "assets/images/logo.webp",
   "badge": "assets/images/badge.webp",
@@ -87,14 +93,16 @@ $('#stripA').src = IMG.stripA; $('#stripB').src = IMG.stripB;
 
 /* ---------------- DATA (from the La Viva menu) ---------------- */
 const FOOD = [
-  {id:'jollof', name:'Gizzy Jollof', img:'f_jollof', story:"Welcome to your ultimate jollof rice destination. We don't just make jollof rice, we master it. Every single batch is cooked to order in a blazing hot wok, delivering that authentic, aromatic satisfaction for your taste buds with a lingering memory.", tag:'Popular', cats:['popular','plates'], desc:'Jollof with gizzard chunks, plantain, protein, veggies, gizzard khebab', opts:[['M pack',50],['L pack',80]]},
-  {id:'bigdaddy', name:'Big Daddy Shawarma', img:'f_bigdaddy', story:"Craving the perfect roll? Savor the bold flavor of slow-roasted, perfectly spiced shawarma wrapped in warm, fluffy pita. Juicy and tender chicken and beef bursting with flavor, tightly wrapped, creamy and spicy, made just for you.", tag:'Best seller', cats:['popular','shawarma'], desc:'Chicken, beef, veggies, cream / sauce, tortilla', opts:[['Medium',60],['Loaded',80]]},
+  {id:'jollof', name:'Jollof', img:'f_jollof', story:"Welcome to your ultimate jollof rice destination. We don't just make jollof rice, we master it. Every single batch is cooked to order in a blazing hot wok, delivering that authentic, aromatic satisfaction for your taste buds with a lingering memory.", tag:'Popular', cats:['popular','plates'], desc:'Gizzy, Assorted or with Wings. Pick your favourite below', optL:'Choose your jollof', opts:[['Gizzy · M pack',50,'f_jollof',"Jollof with gizzard chunks, plantain, protein, veggies, gizzard khebab"],['Gizzy · L pack',80,'f_jollof',"Jollof with gizzard chunks, plantain, protein, veggies, gizzard khebab"],['Assorted',65,'f_assorted','Jollof with assorted chicken, egg and veggies, coleslaw and green chilli sauce'],['With Wings',75,'f_jwings','Jollof topped with spicy wings and onions, coleslaw and green chilli sauce']]},
+  {id:'bigdaddy', name:'Big Daddy Shawarma', img:'f_bigdaddy', story:"Craving the perfect roll? Savor the bold flavor of slow-roasted, perfectly spiced shawarma wrapped in warm, fluffy pita. Juicy and tender chicken and beef bursting with flavor, tightly wrapped, creamy and spicy, made just for you.", tag:'Best seller', cats:['popular','shawarma'], desc:'Chicken, beef, veggies, cream / sauce, tortilla', opts:[['Regular',80]]},
   {id:'fries', name:'Loaded Fries', img:'f_fries_wide', tag:'Popular', cats:['popular','plates'], desc:'Crispy fries, melted cheese and sauce, protein, fresh veggies', opts:[['M pack',50],['L pack',80]]},
   {id:'chshaw', name:'Chicken Shawarma', img:'f_chshaw', story:"Craving the perfect roll? Savor the bold flavor of slow-roasted, perfectly spiced shawarma wrapped in warm, fluffy pita. Juicy and tender chicken and beef bursting with flavor, tightly wrapped, creamy and spicy, made just for you.", tag:'Wrap', cats:['shawarma'], desc:'Chicken, veggies, cream / sauce, tortilla', opts:[['Medium',50],['Loaded',65]]},
   {id:'samosa', name:'Samosa', img:'f_samosa', tag:'Bites', cats:['shawarma','popular'], desc:'Samosa with black pepper sauce dip', opts:[['5 pieces',30],['8 pieces',45]]},
   {id:'crepes', name:'Crepes (Pancakes)', img:'f_crepes', tag:'Sweet', cats:['shawarma'], desc:'Pancakes, cream, filling, raisins, M&M / party sprinkles', opts:[['4 pieces',25],['5 pieces',30]], fill:['Strawberry sauce + cream','Blueberry sauce + cream']},
   {id:'salad', name:'Chicken Salad', img:'f_salad', tag:'Fresh', cats:['plates'], desc:'Fried chicken, veggies, mayonnaise, cream and mixed sauce', opts:[['M pack',40],['L pack',60]]},
   {id:'wings', name:'Spicy Garlic Honey Wings', img:'f_wings', story:"Meet your new obsession: Spicy Honey Garlic Wings. We take our extra-crispy, jumbo chicken wings and toss them in a sticky, addictive glaze made from pure local honey, roasted garlic, and a kick of fiery chili. It’s the perfect balance of sweet, savory, and heat that hits just right.", tag:'Hot', cats:['plates','popular'], desc:'Crispy and juicy chicken wings, garlic honey sauce, spices', opts:[['6 pcs',45],['10 pcs',95]]},
+  {id:'noodles', name:'Veggies Noodles', img:'f_gnoodles', tag:'New', cats:['plates','popular'], desc:'Stir-fried noodles loaded with veggies. Gizzy or Chicken', optL:'Choose your noodles', opts:[['Gizzy',45,'f_gnoodles','Stir-fried noodles with gizzard, peppers, carrots and cabbage'],['Chicken',50,'f_cnoodles','Stir-fried noodles with chicken, sausage, peppers, carrots and cabbage']]},
+  {id:'yamwings', name:'Yam Chips with Wings', img:'f_yamwings', tag:'New', cats:['plates'], desc:'Crispy yam chips, glazed wings, sautéed peppers and onions, chilli dip', opts:[['Regular',65]]},
 ];
 const CATS = [
   {id:'popular', label:'Popular', img:'f_chshaw', color:'#C8102E'},
@@ -110,48 +118,49 @@ const JUICES = [
 ];
 const DRINKS = {
   'Signature': {note:'Signature cocktails', items:[
-    ['Peach Island',45,'OJ, Peach Schnapps, Peach Syrup, Mango Juice, Cranberry Juice, Vodka, Wine Float','#ff9a5a','#ffd27a'],
-    ['Passion Wave',40,'Vodka, Peach Schnapps, Coconut Rum, OJ, Passion Puree, Pina Juice','#ff8a00','#ffd166'],
-    ['Emerald',40,'Pina Juice, Rum, Triple Sec, Midori, Blue Curacao, OJ, Mint Leaves','#079e6e','#9be15d'],
-    ['Twilight',40,'Strawberry Puree, Malibu, Pina Juice, Peach Schnapps, Cranberry, Dark Rum','#7c3aed','#ec4899'],
-    ['Supernova',45,'Strawberry Puree, Brandy, OJ, Triple Sec, Honey Syrup, Red Wine','#b0102f','#f59e0b'],
-    ['Hookup',45,'Rum, Coconut Rum, Peach Schnapps, Amaretto, Passion Fruit Juice','#f97316','#fde047'],
+    ['Peach Island',50,'OJ, Peach Schnapps, Peach Syrup, Mango Juice, Cranberry Juice, Vodka, Wine Float','#ff9a5a','#ffd27a'],
+    ['Passion Wave',50,'Vodka, Peach Schnapps, Coconut Rum, OJ, Passion Puree, Pina Juice','#ff8a00','#ffd166'],
+    ['Emerald',50,'Pina Juice, Rum, Triple Sec, Midori, Blue Curacao, OJ, Mint Leaves','#079e6e','#9be15d'],
+    ['Twilight',50,'Strawberry Puree, Malibu, Pina Juice, Peach Schnapps, Cranberry, Dark Rum','#7c3aed','#ec4899'],
+    ['Supernova',60,'Strawberry Puree, Brandy, OJ, Triple Sec, Honey Syrup, Red Wine','#b0102f','#f59e0b'],
+    ['Hookup',50,'Rum, Coconut Rum, Peach Schnapps, Amaretto, Passion Fruit Juice','#f97316','#fde047'],
   ]},
   'Special': {note:'Special cocktails', items:[
-    ['Tropical Island Tea (TIT)',45,'Gin, Vodka, Tequila, Triple Sec, Mango Juice, OJ, Lime Juice','#f59e0b','#fdba74'],
-    ['Long Island Ice Tea',45,'Rum, Gin, Vodka, Tequila, Triple Sec, Sweet & Sour, Cola','#7c2d12','#d97706'],
-    ['Hi-Life (AMF)',45,'Rum, Gin, Vodka, Tequila, Triple Sec, Sweet & Sour, Blue Curacao, Soda','#1d4ed8','#22d3ee'],
-    ['Bishop (Slushie)',55,'Pineapple, Mint Leaves, Lime Juice, Blue Curacao, Triple Sec, Apple Vodka, Rum','#0ea5e9','#a7f3d0'],
+    ['Tropical Island Tea (TIT)',60,'Gin, Vodka, Tequila, Triple Sec, Mango Juice, OJ, Lime Juice','#f59e0b','#fdba74'],
+    ['Long Island Ice Tea',60,'Rum, Gin, Vodka, Tequila, Triple Sec, Sweet & Sour, Cola','#7c2d12','#d97706'],
+    ['Hi-Life (AMF)',60,'Rum, Gin, Vodka, Tequila, Triple Sec, Sweet & Sour, Blue Curacao, Soda','#1d4ed8','#22d3ee'],
+    ['Bishop (Slushie)',60,'Pineapple, Mint Leaves, Lime Juice, Blue Curacao, Triple Sec, Apple Vodka, Rum','#0ea5e9','#a7f3d0'],
     ['Capone (Slushie)',60,'Strawberries, Lime Juice, Triple Sec, Mint, Rum, Vodka, Wine','#be123c','#fb7185'],
+    ['Agorys',60,'New on the menu, ask us about it','#c2410c','#fbbf24'],
   ]},
   'Classic': {note:'Classic cocktails', items:[
-    ['Pina Colada',40,'Pina Juice, Coconut Rum, Coconut Cream','#fde68a','#fffbeb'],
-    ['Sex on the Beach',40,'Vodka, Orange Juice, Peach Schnapps, Cranberry Juice','#e11d48','#fb923c'],
-    ['Blue Lagoon',35,'Vodka, Blue Curacao, Lime Juice, Lime Soda','#0369a1','#38bdf8'],
-    ['Tequila Sunrise',35,'Tequila, Orange Juice, Lime Juice, Triple Sec, Grenadine','#c81e1e','#fbbf24'],
-    ['Margarita',40,'Tequila, Triple Sec, Lime Juice, Agave Syrup','#bef264','#f7fee7'],
-    ['Cosmopolitan',35,'Vodka, Lemon Juice, Triple Sec, Cranberry Juice','#be123c','#f472b6'],
-    ['Paloma',40,'Tequila, Grapefruit Juice, Triple Sec, Lime Juice','#fb7185','#fecdd3'],
-    ['Classic Daiquiri',35,'Lime Juice, Simple Syrup, Rum, Triple Sec','#d9f99d','#f7fee7'],
+    ['Pina Colada',50,'Pina Juice, Coconut Rum, Coconut Cream','#fde68a','#fffbeb'],
+    ['Sex on the Beach',50,'Vodka, Orange Juice, Peach Schnapps, Cranberry Juice','#e11d48','#fb923c'],
+    ['Blue Lagoon',45,'Vodka, Blue Curacao, Lime Juice, Lime Soda','#0369a1','#38bdf8'],
+    ['Tequila Sunrise',45,'Tequila, Orange Juice, Lime Juice, Triple Sec, Grenadine','#c81e1e','#fbbf24'],
+    ['Margarita',50,'Tequila, Triple Sec, Lime Juice, Agave Syrup','#bef264','#f7fee7'],
+    ['Cosmopolitan',45,'Vodka, Lemon Juice, Triple Sec, Cranberry Juice','#be123c','#f472b6'],
+    ['Paloma',45,'Tequila, Grapefruit Juice, Triple Sec, Lime Juice','#fb7185','#fecdd3'],
+    ['Classic Daiquiri',45,'Lime Juice, Simple Syrup, Rum, Triple Sec','#d9f99d','#f7fee7'],
   ]},
   'Mocktails': {note:'Mocktails, non-alcoholic', items:[
-    ['Virgin Mojito',30,'Lime Juice, Mint Leaves, Syrups, Soda Lime','#bef264','#f0fdf4'],
-    ['Tropical Twist',35,'Guava Juice, Passion Juice, OJ, Pina Juice, Lime Juice, Strawberry Syrup','#fb923c','#f472b6'],
-    ['Emerald (Mocktail)',30,'Midori, Blue Curacao, Pina Juice, Mint Syrup, OJ, Mint Leaves','#0d9488','#86efac'],
-    ['First Kiss',35,'Mango Juice, Pina Juice, Strawberry Syrup, Mint, Lipton Lime Soda','#f43f5e','#fbbf24'],
-    ['Guavana',35,'Guava Juice, Orange Juice, Passion Juice, Strawberry Puree','#fb7185','#fecdd3'],
-    ['Berry & Peach',35,'Peach Syrup, Orange Juice, Mango Juice, Cranberry Juice Float','#e11d48','#fb923c'],
-    ['Coco Mojito',25,'Lime Juice, Simple Syrup, Mint Leaves, Coconut Cream, Lime Soda','#d9f99d','#ffffff'],
-    ['10 Ova 10',30,'Lime Juice, Cinnamon Syrup, Pineapple Juice, Lime Soda','#fde68a','#fffbeb'],
-    ['Sensational',35,'Lime Juice, Strawberry Syrup, Lipton Lime Soda','#f43f5e','#fecdd3'],
+    ['Virgin Mojito',45,'Lime Juice, Mint Leaves, Syrups, Soda Lime','#bef264','#f0fdf4'],
+    ['Tropical Twist',45,'Guava Juice, Passion Juice, OJ, Pina Juice, Lime Juice, Strawberry Syrup','#fb923c','#f472b6'],
+    ['Emerald (Mocktail)',45,'Midori, Blue Curacao, Pina Juice, Mint Syrup, OJ, Mint Leaves','#0d9488','#86efac'],
+    ['First Kiss',45,'Mango Juice, Pina Juice, Strawberry Syrup, Mint, Lipton Lime Soda','#f43f5e','#fbbf24'],
+    ['Guavana',45,'Guava Juice, Orange Juice, Passion Juice, Strawberry Puree','#fb7185','#fecdd3'],
+    ['Berry & Peach',45,'Peach Syrup, Orange Juice, Mango Juice, Cranberry Juice Float','#e11d48','#fb923c'],
+    ['Coco Mojito',45,'Lime Juice, Simple Syrup, Mint Leaves, Coconut Cream, Lime Soda','#d9f99d','#ffffff'],
+    ['10 Ova 10',45,'Lime Juice, Cinnamon Syrup, Pineapple Juice, Lime Soda','#fde68a','#fffbeb'],
+    ['Sensational',45,'Lime Juice, Strawberry Syrup, Lipton Lime Soda','#f43f5e','#fecdd3'],
   ]},
   'Mojitos': {note:'Mojitos', items:[
-    ['Classic Man',30,'Rum, Lime Juice, Simple Syrup, Mint, Lime Soda','#86efac','#f0fdf4'],
-    ['Mojito Gold',35,'Rum, Sweet & Sour, Mint, Lipton Lime Soda','#eab308','#fef08a'],
-    ['Irish Tea',35,'Whisky, Sweet & Sour, Mint, Lipton Lime Soda','#92400e','#fbbf24'],
-    ['Mojito Melon',30,'Rum, Lime Juice, Simple Syrup, Mint, Lime Soda','#f43f5e','#fecdd3'],
-    ['Berry Mojito',30,'Rum, Lime Juice, Simple Syrup, Mint Leaves, Lime Soda, Strawberry','#e11d48','#fecdd3'],
-    ['Passion Mojito',35,'Rum, Lime Juice, Simple Syrup, Mint Leaves, Lime Soda, Passion Puree','#f59e0b','#fde68a'],
+    ['Classic Man',40,'Rum, Lime Juice, Simple Syrup, Mint, Lime Soda','#86efac','#f0fdf4'],
+    ['Mojito Gold',45,'Rum, Sweet & Sour, Mint, Lipton Lime Soda','#eab308','#fef08a'],
+    ['Irish Tea',50,'Whisky, Sweet & Sour, Mint, Lipton Lime Soda','#92400e','#fbbf24'],
+    ['Mojito Melon',40,'Rum, Lime Juice, Simple Syrup, Mint, Lime Soda','#f43f5e','#fecdd3'],
+    ['Berry Mojito',40,'Rum, Lime Juice, Simple Syrup, Mint Leaves, Lime Soda, Strawberry','#e11d48','#fecdd3'],
+    ['Passion Mojito',45,'Rum, Lime Juice, Simple Syrup, Mint Leaves, Lime Soda, Passion Puree','#f59e0b','#fde68a'],
   ]},
   'Smoothies': {note:'Premium smoothies', items:[
     ['Strawberry Yogurt',30,'Frozen Strawberries, Yogurt, Cream, Milk','#f472b6','#fce7f3'],
@@ -166,7 +175,7 @@ const PHOTO = {
   'Peach Island':['d_peach_island'], 'Passion Wave':['d_passion'], 'Emerald':['d_emerald'], 'Twilight':['d_twilight'],
   'Supernova':['d_supernova'], 'Hookup':['d_hookup'],
   'Tropical Island Tea (TIT)':['d_tit'], 'Long Island Ice Tea':['g_orange','saturate(.85) brightness(.72) hue-rotate(-8deg)'],
-  'Hi-Life (AMF)':['g_yellow','hue-rotate(165deg) saturate(1.3)'], 'Bishop (Slushie)':['d_bishop'], 'Capone (Slushie)':['d_capone'],
+  'Hi-Life (AMF)':['g_yellow','hue-rotate(165deg) saturate(1.3)'], 'Bishop (Slushie)':['d_bishop'], 'Capone (Slushie)':['d_capone'], 'Agorys':['d_agorys'],
   'Pina Colada':['g_white'], 'Sex on the Beach':['d_sotb'], 'Blue Lagoon':['d_blue_lagoon'],
   'Tequila Sunrise':['d_tequila'], 'Margarita':['d_margarita'], 'Cosmopolitan':['d_cosmo'],
   'Virgin Mojito':['d_mojito'], 'Tropical Twist':['g_peach','hue-rotate(-26deg) saturate(1.2)'], 'Emerald (Mocktail)':['d_emerald_m'],
@@ -274,7 +283,7 @@ function renderCats(){
 function renderFood(){
   const list=FOOD.filter(f=>f.cats.includes(curCat));
   $('#foodGrid').innerHTML = list.map((f,i)=>`<article class="fcard" style="animation-delay:${i*70}ms">
-    ${f.img?`<div class="ph"><img src="${IMG[f.img]}" alt="${f.name}" loading="lazy"><span class="tag">${f.tag}</span></div>`:`<div class="ph typo"><span class="tag">${f.tag}</span><b>Spicy wings</b><span>5 or 10 pieces · garlic honey glaze</span></div>`}
+    ${f.img?`<div class="ph"><img src="${IMG[f.img]}" alt="${f.name}" loading="lazy"><span class="tag">${f.tag}</span></div>`:`<div class="ph typo"><span class="tag">${f.tag}</span><b>${f.name}</b><span>${f.desc}</span></div>`}
     <h3>${f.name}</h3><p>${f.desc}</p>
     <div class="foot"><span class="price"><small style="margin:0 6px 0 0">${f.opts.length>1?'from':''}</small>${ced(f.opts[0][1])}</span><button class="mini-btn" data-food="${f.id}">Order</button></div></article>`).join('');
   document.querySelectorAll('[data-food]').forEach(b=>b.onclick=()=>openFood(b.dataset.food));
@@ -338,10 +347,13 @@ function hideAll(){ $('#scrim').classList.remove('on'); $('#modal').classList.re
 function updAdd(){ const p = mItem.opts ? mItem.opts[mOpt][1] : mItem.price; $('#mAdd').textContent=`Add to order · ${ced(p*mQty)}`; $('#qVal').textContent=mQty; }
 function openFood(id){
   const f=FOOD.find(x=>x.id===id); mItem=f; mOpt=0; mFill=0; mQty=1;
-  const v=$('#mVis'); v.className='m-vis'; v.innerHTML = f.img?`<img src="${IMG[f.img]}" alt="${f.name}">`:`<div class="ph typo" style="position:absolute;inset:0"><b style="font-size:44px">Wings &amp; thighs</b><span>Crispy, juicy and glazed in spicy garlic honey</span></div>`;
+  const v=$('#mVis'); v.className='m-vis'; v.innerHTML = f.img?`<img src="${IMG[f.img]}" alt="${f.name}">`:`<div class="ph typo" style="position:absolute;inset:0"><b style="font-size:44px">${f.name}</b><span>${f.desc}</span></div>`;
   $('#mCat').textContent=CATS.find(c=>c.id===f.cats[0]).label; $('#mName').textContent=f.name; $('#mDesc').innerHTML=f.story?`${f.story}<span class="m-ing">What's inside: ${f.desc}</span>`:f.desc;
-  $('#mOptsWrap').style.display=''; $('#mOptL').textContent = /pcs|pieces/i.test(f.opts[0][0])?'Choose an amount':'Choose a size';
-  const draw=()=>{ $('#mOpts').innerHTML=f.opts.map((o,i)=>`<button class="opt ${i===mOpt?'on':''}" data-o="${i}"><b>${o[0]}</b><span>${ced(o[1])}</span></button>`).join('');
+  $('#mOptsWrap').style.display=''; $('#mOptL').textContent = f.optL || (/pcs|pieces/i.test(f.opts[0][0])?'Choose an amount':'Choose a size');
+  const draw=()=>{ const o=f.opts[mOpt];
+    if (o[2]){ const im=v.querySelector('img'); if (im && im.getAttribute('src')!==IMG[o[2]]) im.src=IMG[o[2]]; }
+    if (o[3]) $('#mDesc').innerHTML=f.story&&o[2]==='f_jollof'?`${f.story}<span class="m-ing">What's inside: ${o[3]}</span>`:o[3];
+    $('#mOpts').innerHTML=f.opts.map((o,i)=>`<button class="opt ${i===mOpt?'on':''}" data-o="${i}"><b>${o[0]}</b><span>${ced(o[1])}</span></button>`).join('');
     document.querySelectorAll('#mOpts .opt').forEach(b=>b.onclick=()=>{mOpt=+b.dataset.o; draw(); updAdd();});
     if (f.fill){ $('#mFillWrap').style.display=''; $('#mFill').innerHTML=f.fill.map((o,i)=>`<button class="opt ${i===mFill?'on':''}" data-f="${i}"><b>${o}</b></button>`).join(''); document.querySelectorAll('#mFill .opt').forEach(b=>b.onclick=()=>{mFill=+b.dataset.f; draw();}); } else $('#mFillWrap').style.display='none'; };
   draw(); updAdd(); showModal();
